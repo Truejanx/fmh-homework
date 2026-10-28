@@ -16,7 +16,7 @@
 | 12 | Draft a work order from plain English | Agent drafts, flow saves | AI understands loose language; saving must stay in auditable code | Draft: No. Save: Yes |
 
 ## What the agent may decide
-(write this in your own words: it may suggest, draft and search)
+It can read a plain-English request and draft a work order, because a person or a rule checks the draft before anything is saved.
 
 ## What must stay in code
-(write this in your own words: saving, assigning, enforcing rules)
+Enforcing rules (P1 needs an Asset), numbering work orders, creating inspections, assigning technicians and saving records must stay in code. A wrong answer here would change real data, and code does the same thing every time and leaves a record of what it did.

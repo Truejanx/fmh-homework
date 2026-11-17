@@ -1,0 +1,42 @@
+﻿CreateMultiple: 500 rows created in ONE call, 8.10 s (62 rows/s)
+  first id: fceb9332-cce2-f111-84e8-7ced8d6ee67c   last id: efed9332-cce2-f111-84e8-7ced8d6ee67c
+
+Query: SENSOR-07, last 24 h (since 2026-11-16T21:16:50Z)
+  filter: fmh_assetid eq 'SENSOR-07' and fmh_readingtime ge 2026-11-16T21:16:50Z and startswith(fmh_name,'D12-PY-')
+  24 readings found (rows older than 24 h are excluded)
+
+  name           asset       value  reading time (UTC)
+  D12-PY-0007    SENSOR-07   26.26  2026-11-17T20:55:50Z
+  D12-PY-0027    SENSOR-07   21.32  2026-11-17T19:55:50Z
+  D12-PY-0047    SENSOR-07   26.90  2026-11-17T18:55:50Z
+  D12-PY-0067    SENSOR-07   22.15  2026-11-17T17:55:50Z
+  D12-PY-0087    SENSOR-07   22.09  2026-11-17T16:55:50Z
+  D12-PY-0107    SENSOR-07   20.38  2026-11-17T15:55:50Z
+  D12-PY-0127    SENSOR-07   25.17  2026-11-17T14:55:50Z
+  D12-PY-0147    SENSOR-07   26.25  2026-11-17T13:55:50Z
+  D12-PY-0167    SENSOR-07   21.04  2026-11-17T12:55:50Z
+  D12-PY-0187    SENSOR-07   20.84  2026-11-17T11:55:50Z
+  D12-PY-0207    SENSOR-07   23.34  2026-11-17T10:55:50Z
+  D12-PY-0227    SENSOR-07   26.09  2026-11-17T09:55:50Z
+  D12-PY-0247    SENSOR-07   19.06  2026-11-17T08:55:50Z
+  D12-PY-0267    SENSOR-07   27.54  2026-11-17T07:55:50Z
+  D12-PY-0287    SENSOR-07   21.02  2026-11-17T06:55:50Z
+  D12-PY-0307    SENSOR-07   27.27  2026-11-17T05:55:50Z
+  D12-PY-0327    SENSOR-07   18.15  2026-11-17T04:55:50Z
+  D12-PY-0347    SENSOR-07   27.02  2026-11-17T03:55:50Z
+  D12-PY-0367    SENSOR-07   27.93  2026-11-17T02:55:50Z
+  D12-PY-0387    SENSOR-07   21.49  2026-11-17T01:55:50Z
+  D12-PY-0407    SENSOR-07   18.85  2026-11-17T00:55:50Z
+  D12-PY-0427    SENSOR-07   24.73  2026-11-16T23:55:50Z
+  D12-PY-0447    SENSOR-07   21.40  2026-11-16T22:55:50Z
+  D12-PY-0467    SENSOR-07   22.45  2026-11-16T21:55:50Z
+
+  min 18.15  max 27.93  avg 23.28
+
+Diagnostic log check:
+  load_readings_20261117_211650_41ab62.log: 126 lines
+    redacted_headers: authorization, cookie, ocp-apim-subscription-key, proxy-authorization, set-cookie, x-ms-authorization-auxiliary
+    Authorization: [REDACTED]
+    Authorization: [REDACTED]
+  contains 'Bearer eyJ' (a real token)? no
+  contains '[REDACTED]'?                 yes

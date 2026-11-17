@@ -1,0 +1,15 @@
+[16:44:40.928] Connected as PowerPlatform-FMH-Dev (5d141a38-c7d4-f111-a05a-6045bd07a47f) - S2S certificate
+[16:44:40.929] Execute: ExecuteBackgroundOperation { Request = fmh_AssignTechnician(Target = WO-202611-0011, SkillTag = 'HVAC') }
+[16:44:41.150] -> returned after 220 ms (no result yet - just a ticket):
+[16:44:41.150]      Location = https://fmhdevcliff26.crm.dynamics.com/api/backgroundoperation/423735a7-1abe-4f47-8c54-6e8856ef3c18
+[16:44:41.150]      BackgroundOperationId = 423735a7-1abe-4f47-8c54-6e8856ef3c18
+[16:44:41.266] poll  1: state = Ready, status = Waiting For Resources (0)
+[16:44:43.460] poll  2: state = Locked, status = In Progress (20)
+[16:44:45.639] poll  3: state = Completed, status = Succeeded (30)
+[16:44:45.639] Final row:
+[16:44:45.639]   starttime        = 2026-11-17 21:44:41Z
+[16:44:45.639]   endtime          = 2026-11-17 21:44:44Z
+[16:44:45.640]   retrycount       = 0
+[16:44:45.640]   errorcode        = 
+[16:44:45.640]   errormessage     = 
+[16:44:45.640]   outputparameters = [{"Key":"TechnicianId","Value":{"@odata.type":"#Microsoft.Dynamics.CRM.fmh_technician","fmh_technicianid":"dd037106-75e0-f111-84e8-6045bd07a47f"}},{"Key":"Reason","Value":"Alex HVAC North has the fewest open work orders (3) among 2 technician(s) with skill 'HVAC' in this business unit."}]

@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "FMH Day 12 - Background Operations",
+    "description": "Day 12 Task 1. Run Get Token, then BG - Start (expect 202 + Location), then BG - Poll until status = Succeeded (30). Uses the same environment as Day 11 (tenantId, clientId, clientSecret, url).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ]
+  },
+  "item": [
+    {
+      "name": "Get Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": [
+            "pm.test('token received', () => pm.response.to.have.status(200));",
+            "pm.environment.set('token', pm.response.json().access_token);"
+          ] }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "client_credentials", "type": "text" },
+            { "key": "client_id", "value": "{{clientId}}", "type": "text" },
+            { "key": "client_secret", "value": "{{clientSecret}}", "type": "text" },
+            { "key": "scope", "value": "{{url}}/.default", "type": "text" }
+          ]
+        },
+        "url": "https://login.microsoftonline.com/{{tenantId}}/oauth2/v2.0/token"
+      }
+    },
+    {
+      "name": "BG - Start AssignTechnician",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": [
+            "pm.test('202 Accepted', () => pm.response.to.have.status(202));",
+            "const loc = pm.response.headers.get('Location');",
+            "if (loc) { pm.environment.set('bgId', loc.split('/').pop()); console.log('bgId = ' + pm.environment.get('bgId')); }"
+          ] }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "OData-MaxVersion", "value": "4.0" },
+          { "key": "OData-Version", "value": "4.0" },
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Prefer", "value": "respond-async" }
+        ],
+        "body": { "mode": "raw", "raw": "{ \"SkillTag\": \"HVAC\" }", "options": { "raw": { "language": "json" } } },
+        "url": "{{url}}/api/data/v9.2/fmh_workorders(7e101b5e-0be2-f111-84ea-7ced8d6eecf6)/Microsoft.Dynamics.CRM.fmh_AssignTechnician"
+      }
+    },
+    {
+      "name": "BG - Poll status",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "OData-MaxVersion", "value": "4.0" },
+          { "key": "OData-Version", "value": "4.0" },
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Prefer", "value": "odata.include-annotations=\"OData.Community.Display.V1.FormattedValue\"" }
+        ],
+        "url": "{{url}}/api/data/v9.2/backgroundoperations({{bgId}})?$select=name,backgroundoperationstatecode,backgroundoperationstatuscode,starttime,endtime,outputparameters,errormessage"
+      }
+    },
+    {
+      "name": "Sync - AssignTechnician (for comparison)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "OData-MaxVersion", "value": "4.0" },
+          { "key": "OData-Version", "value": "4.0" },
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{ \"SkillTag\": \"HVAC\" }", "options": { "raw": { "language": "json" } } },
+        "url": "{{url}}/api/data/v9.2/fmh_workorders(7e101b5e-0be2-f111-84ea-7ced8d6eecf6)/Microsoft.Dynamics.CRM.fmh_AssignTechnician"
+      }
+    }
+  ]
+}

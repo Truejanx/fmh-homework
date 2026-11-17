@@ -1,0 +1,30 @@
+﻿[16:03:05.788] === A. SYNCHRONOUS call (no Prefer header) - the caller waits for the answer ===
+[16:03:05.791] POST https://fmhdevcliff26.crm.dynamics.com/api/data/v9.2/fmh_workorders(7e101b5e-0be2-f111-84ea-7ced8d6eecf6)/Microsoft.Dynamics.CRM.fmh_AssignTechnician
+[16:03:05.791] Body: { "SkillTag": "HVAC" }
+[16:03:07.621] -> HTTP 200 after 1827 ms
+[16:03:07.622] -> Body: {"@odata.context":"https://fmhdevcliff26.crm.dynamics.com/api/data/v9.2/$metadata#Microsoft.Dynamics.CRM.fmh_AssignTechnicianResponse","Reason":"Alex HVAC North has the fewest open work orders (3) among 2 technician(s) with skill 'HVAC' in this business unit.","TechnicianId":{"fmh_technicianid":"dd037106-75e0-f111-84e8-6045bd07a47f"}}
+[16:03:07.623] 
+[16:03:07.623] === B. BACKGROUND call (Prefer: respond-async) - the caller gets a ticket and leaves ===
+[16:03:07.624] POST https://fmhdevcliff26.crm.dynamics.com/api/data/v9.2/fmh_workorders(7e101b5e-0be2-f111-84ea-7ced8d6eecf6)/Microsoft.Dynamics.CRM.fmh_AssignTechnician
+[16:03:07.624] Prefer: respond-async
+[16:03:07.624] Body: { "SkillTag": "HVAC" }
+[16:03:08.309] -> HTTP 202 Accepted after 684 ms
+[16:03:08.310] -> Body length: 0 (empty - no result yet)
+[16:03:08.311] -> Location: https://fmhdevcliff26.crm.dynamics.com/api/backgroundoperation/8f477953-9e56-402d-8a2c-d1fcbf46099e
+[16:03:08.313] 
+[16:03:08.313] === C. POLL the backgroundoperation row until it finishes ===
+[16:03:08.313] GET https://fmhdevcliff26.crm.dynamics.com/api/data/v9.2/backgroundoperations(8f477953-9e56-402d-8a2c-d1fcbf46099e)
+[16:03:08.581] poll  1: state = Ready (0), status = Waiting For Resources (0)
+[16:03:10.703] poll  2: state = Completed (3), status = Succeeded (30)
+[16:03:10.704] 
+[16:03:10.705] Final row:
+[16:03:10.706]   name             = fmh_AssignTechnician
+[16:03:10.708]   starttime        = 2026-11-17T21:03:08Z
+[16:03:10.709]   endtime          = 2026-11-17T21:03:10Z
+[16:03:10.710]   retrycount       = 0
+[16:03:10.711]   runas (user id)  = 3ea5bf23-8ecf-f111-a05a-000d3a597414
+[16:03:10.712]   inputparameters  = [{"Key":"SkillTag","Value":"HVAC"},{"Key":"Target","Value":{"Id":"7e101b5e-0be2-f111-84ea-7ced8d6eecf6","LogicalName":"fmh_workorder","Name":null,"KeyAttributes":[],"RowVersion":null}}]
+[16:03:10.713]   errorcode        = 
+[16:03:10.714]   errormessage     = 
+[16:03:10.715]   outputparameters = [{"Key":"TechnicianId","Value":{"@odata.type":"#Microsoft.Dynamics.CRM.fmh_technician","fmh_technicianid":"cd29291d-75e0-f111-84e8-6045bd07a47f"}},{"Key":"Reason","Value":"Bea HVAC North has the fewest open work orders (2) among 2 technician(s) with skill 'HVAC' in this business unit."}]
+[16:03:10.921] Work order WO-202611-0011 technician now: Bea HVAC North

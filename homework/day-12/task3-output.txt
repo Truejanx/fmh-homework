@@ -1,0 +1,13 @@
+﻿POST https://fmhdevcliff26.crm.dynamics.com/api/data/v9.2/fmh_TestVendorKey  (body {})
+-> KeyFound=True KeyLength=39 KeyPreview=FMH-*********************************8S
+-> Read secret 'VendorApiKey' from https://kv-fmh-dev-3dba0.vault.azure.net with managed identity - no secret stored in Dataverse.
+
+Plug-in trace (2026-11-17T21:51:43Z, 2265 ms):
+[+1,370ms] - [Execute] - Entered FMH.Plugins.GetVendorKey.Execute() Correlation Id: c3cea4e1-7c6d-4351-a561-2e600abbb6bb, Initiating User: 3ea5bf23-8ecf-f111-a05a-000d3a597414
+[+0ms] - GetVendorKey: requesting a Key Vault token through managed identity...
+[+703ms] - GetVendorKey: token acquired (2018 chars - token not logged).
+[+437ms] - GetVendorKey: Key Vault answered HTTP 200.
+[+0ms] - GetVendorKey: done. KeyFound=True, KeyLength=39
+[+0ms] - [Execute] - Exiting FMH.Plugins.GetVendorKey.Execute()
+
+managedidentity record: name=id-fmh-plugins applicationid=9f9bbdad-2afa-4547-bd27-98a867b39c05 tenantid=adbe50e1-0aa3-42fe-94e0-7053a07c06bf credentialsource=2 subjectscope=1 version=2

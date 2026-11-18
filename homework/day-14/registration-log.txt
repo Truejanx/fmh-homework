@@ -1,0 +1,10 @@
+﻿Endpoint exists: FMH Service Bus fmh-workorders (6989ee4c-97e3-f111-84e8-7ced8d6ee30e)
+Endpoint exists: FMH Event Hub fmh-telemetry (6c89ee4c-97e3-f111-84e8-7ced8d6ee30e)
+Webhook step 'FMH WorkOrderWebhook: Create of fmh_workorder' re-enabled (sync PostOperation)
+Step created: FMH Service Bus: Update of fmh_workorder status (async) (async)
+Trying to switch the Service Bus step to SYNCHRONOUS...
+-> REJECTED: Only asynchronous steps are supported for service bus plug-in. SdkMessageProcessingStep name 'FMH Service Bus: Update of fmh_workorder status (async)', id 'f3648f52-97e3-f111-84e8-7ced8d6ee6ce'.
+Step created: FMH Event Hub: Create of fmh_sensorreading (async) (async)
+Plug-in type created: PublishP1ToServiceBus
+Step created: FMH.Plugins.PublishP1ToServiceBus: Create of fmh_workorder (async) (async)
+Step created: FMH.Plugins.PublishP1ToServiceBus: Update of fmh_workorder priority (async) (async)

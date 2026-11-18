@@ -1,0 +1,5 @@
+﻿[16:31:25] Using asset 'Boiler A' for the P1 work order (ValidateWorkOrderCreate requires one)
+[16:31:28] 1. Created P1 work order WO-202611-0012 -> expect: webhook (sync) + PublishP1ToServiceBus posts to the queue
+[16:31:29] 2. Created P3 work order WO-202611-0013 -> expect: webhook only; the plug-in publishes nothing
+[16:31:30] 3. Status of WO-202611-0013 New -> In Progress -> expect: Service Bus async step posts to the queue
+[16:31:31] 4. Created 3 sensor readings D14-EH-163124-* -> expect: 3 events in Event Hub fmh-telemetry

@@ -1,0 +1,24 @@
+﻿Test run 163124: P1 = WO-202611-0012, P3 = WO-202611-0013, started 2026-11-18T21:31:00Z
+
+== Dataverse async jobs (system jobs) created by the steps ==
+  FMH Event Hub: Create of fmh_sensorreading (async)                     Succeeded  
+  FMH.Plugins.PublishP1ToServiceBus: Create of fmh_workorder (async)     Succeeded  
+  FMH Event Hub: Create of fmh_sensorreading (async)                     Succeeded  
+  FMH.Plugins.PublishP1ToServiceBus: Create of fmh_workorder (async)     Succeeded  
+  FMH Service Bus: Update of fmh_workorder status (async)                Succeeded  
+  FMH Event Hub: Create of fmh_sensorreading (async)                     Succeeded  
+  FMH Event Hub: Create of fmh_sensorreading (async)                     Succeeded  
+  FMH Event Hub: Create of fmh_sensorreading (async)                     Succeeded  
+
+== Application Insights: WorkOrderWebhook + QueueConsumer ==
+AppTraces
+| where TimeGenerated > datetime(2026-11-18T21:31:00Z)
+| where Message startswith "QueueConsumer message" or Message startswith "Webhook received"
+| project TimeGenerated, Message
+| order by TimeGenerated asc
+  2026-11-18 21:31:27Z  Webhook received Create on fmh_workorder 05cf6466-97e3-f111-84e8-7ced8d6ee30e - stage 40, mode sync, depth 1, correlation 8d1f9578-ddc7-4c53-b992-319999bbaa15, initiating user 3ea5bf23-8ecf-f111-a05a-000d3a597414
+  2026-11-18 21:31:29Z  Webhook received Create on fmh_workorder a7b7d669-97e3-f111-84ea-7ced8d6eecf6 - stage 40, mode sync, depth 1, correlation 4cebf43e-de54-4ed4-b896-7bae3ddf4502, initiating user 3ea5bf23-8ecf-f111-a05a-000d3a597414
+  2026-11-18 21:31:52Z  QueueConsumer message aeb7d66997e3f11184ea7ced8d6eecf6 (delivery #1): Update fmh_workorder a7b7d669-97e3-f111-84ea-7ced8d6eecf6 | depth 1 | sent by step '(null)' | changed: fmh_status=2 | correlation 7e6408cf-1019-4ada-a058-010eb9695caa
+  2026-11-18 21:31:52Z  QueueConsumer message 0acf646697e3f11184e87ced8d6ee30e (delivery #1): Create fmh_workorder 05cf6466-97e3-f111-84e8-7ced8d6ee30e | depth 1 | sent by step '(null)' | changed: fmh_escalated=False, fmh_asset=Microsoft.Xrm.Sdk.EntityReference, fmh_name=D14-TEST P1 163124, fmh_priority=1, fmh_status=1, fmh_number=WO-202611-0012, fmh_duedate=/Date(1795051885775)/ | correlation 8d1f9578-ddc7-4c53-b992-319999bbaa15
+
+== Event Hubs evhns-fmh-dev-98rvt: IncomingMessages in the last hour = 5 (expected >= 3) ==

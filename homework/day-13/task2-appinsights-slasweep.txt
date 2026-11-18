@@ -1,0 +1,30 @@
+﻿Workspace: log-fmh-dev (Application Insights: appi-fmh-dev)
+
+KQL:
+let lastRun = AppTraces
+    | where TimeGenerated > ago(1d)
+    | where Message startswith "SlaSweep started"
+    | top 1 by TimeGenerated desc
+    | project OperationId;
+AppTraces
+| where OperationId in (lastRun)
+| project TimeGenerated, SeverityLevel, Message
+| order by TimeGenerated asc
+
+Results (16 rows):
+2026-11-18 21:18:31Z  sev 1  Attempting to Connect to Uri https://fmhdevcliff26.crm.dynamics.com/XRMServices/2011/Organization.svc
+2026-11-18 21:18:31Z  sev 1  Organization Service URI is 'https://fmhdevcliff26.crm.dynamics.com/XRMServices/2011/Organization.svc'
+2026-11-18 21:18:31Z  sev 1  ConnectAndInitService - Requesting connection to Organization with Dataverse Version: No organization data available
+2026-11-18 21:18:32Z  sev 1  ConnectAndInitService - Proxy created, total elapsed time: 00:00:00.6324582
+2026-11-18 21:18:32Z  sev 1  Direct Login Process Succeeded - duration 00:00:00.6391860
+2026-11-18 21:18:32Z  sev 1  SlaSweep started at 2026-11-18 21:18:32Z (retry #0). Next scheduled run: (null)
+2026-11-18 21:18:33Z  sev 1  SlaSweep page 1: 7 rows (more: False)
+2026-11-18 21:18:33Z  sev 1  SlaSweep found 7 past-due open work orders in 1 page(s)
+2026-11-18 21:18:36Z  sev 1  Escalated SLA test past (due 2026-11-10 08:00:00Z, 8 day(s) late, priority 0)
+2026-11-18 21:18:36Z  sev 1  Escalated SLA test soon (due 2026-11-12 11:30:00Z, 6 day(s) late, priority 0)
+2026-11-18 21:18:37Z  sev 1  Escalated SLA test later (due 2026-11-13 08:00:00Z, 5 day(s) late, priority 0)
+2026-11-18 21:18:37Z  sev 1  Escalated WO-202611-0002 (due 2026-11-14 19:53:40Z, 4 day(s) late, priority 1)
+2026-11-18 21:18:37Z  sev 1  Escalated WO-202611-0003 (due 2026-11-14 21:09:13Z, 4 day(s) late, priority 1)
+2026-11-18 21:18:37Z  sev 1  Escalated WO-202611-0008 (due 2026-11-16 23:58:38Z, 1 day(s) late, priority 1)
+2026-11-18 21:18:37Z  sev 1  Escalated WO-202611-0009 (due 2026-11-17 00:06:15Z, 1 day(s) late, priority 1)
+2026-11-18 21:18:37Z  sev 1  SlaSweep finished: 7 escalated, 0 failed, 1 page(s), 5596 ms

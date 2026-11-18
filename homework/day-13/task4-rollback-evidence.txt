@@ -1,0 +1,15 @@
+﻿[16:21:25.399] POST fmh_workorders { fmh_name: 'D13-CONTROL 162125' }
+[16:21:26.946] -> HTTP 204 (work order created)
+[16:21:26.946] POST fmh_workorders { fmh_name: 'ROLLBACK-TEST 162125' }
+[16:21:27.537] -> HTTP 400: Rollback test: failing on purpose after the webhook ran. Work order 'ROLLBACK-TEST 162125' will be rolled back.
+[16:21:27.537] 
+[16:21:27.537] What exists now?
+[16:21:27.660]   Work Order      'D13-CONTROL 162125': 1 row(s)
+[16:21:27.920]   Sensor Reading  'WEBHOOK-D13-CONTROL 162125' (written by the Azure Function): 1 row(s)
+[16:21:28.035]   Work Order      'ROLLBACK-TEST 162125': 0 row(s)
+[16:21:28.293]   Sensor Reading  'WEBHOOK-ROLLBACK-TEST 162125' (written by the Azure Function): 1 row(s)
+[16:21:28.294] 
+[16:21:28.294] Conclusion: the ROLLBACK-TEST work order was rolled back with the plug-in's exception, but the Function's
+[16:21:28.295] Sensor Reading - written through its own connection while the webhook call was in flight - is still there.
+[16:21:28.295] External side effects are not part of the Dataverse transaction; only work done through the plug-in's own
+[16:21:28.295] IOrganizationService inside the pipeline rolls back.

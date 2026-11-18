@@ -1,0 +1,20 @@
+﻿KQL:
+AppTraces
+| where TimeGenerated > ago(1h)
+| where Message startswith "Webhook received" or Message startswith "Target:" or Message startswith "Wrote webhook receipt"
+| project TimeGenerated, OperationId, Message
+| order by TimeGenerated asc
+
+Results (12 rows):
+2026-11-18 21:21:01Z  op 7f459478  Webhook received Create on fmh_workorder c3fce2eb-95e3-f111-84ea-7ced8d6eecf6 - stage 40, mode sync, depth 1, correlation 44392186-1a13-42ba-b8dd-5871025545b9, initiating user 3ea5bf23-8ecf-f111-a05a-000d3a597414
+2026-11-18 21:21:01Z  op 7f459478  Target: fmh_workorder c3fce2eb-95e3-f111-84ea-7ced8d6eecf6 | fmh_name=D13-CONTROL 162054, fmh_escalated=False, fmh_workorderid=c3fce2eb-95e3-f111-84ea-7ced8d6eecf6, fmh_number=WO-202611-0012
+2026-11-18 21:21:02Z  op 7f459478  Wrote webhook receipt 0308d5f0-95e3-f111-84e8-7ced8d6ee6ce (WEBHOOK-D13-CONTROL 162054) to Dataverse
+2026-11-18 21:21:03Z  op 3b7ec019  Webhook received Create on fmh_workorder 5c7666f4-95e3-f111-84e8-7ced8d6ee30e - stage 40, mode sync, depth 1, correlation 7a2c67ac-4ad7-493c-91e9-860611f65de6, initiating user 3ea5bf23-8ecf-f111-a05a-000d3a597414
+2026-11-18 21:21:03Z  op 3b7ec019  Target: fmh_workorder 5c7666f4-95e3-f111-84e8-7ced8d6ee30e | fmh_name=ROLLBACK-TEST 162054, fmh_escalated=False, fmh_workorderid=5c7666f4-95e3-f111-84e8-7ced8d6ee30e, fmh_number=WO-202611-0013
+2026-11-18 21:21:04Z  op 3b7ec019  Wrote webhook receipt 0408d5f0-95e3-f111-84e8-7ced8d6ee6ce (WEBHOOK-ROLLBACK-TEST 162054) to Dataverse
+2026-11-18 21:21:26Z  op 94062d31  Webhook received Create on fmh_workorder 906262fd-95e3-f111-84e8-7ced8d6ee67c - stage 40, mode sync, depth 1, correlation 7f9fdd3c-4892-4cd2-b15b-16e1a6789e6a, initiating user 3ea5bf23-8ecf-f111-a05a-000d3a597414
+2026-11-18 21:21:26Z  op 94062d31  Target: fmh_workorder 906262fd-95e3-f111-84e8-7ced8d6ee67c | fmh_name=D13-CONTROL 162125, fmh_escalated=False, fmh_workorderid=906262fd-95e3-f111-84e8-7ced8d6ee67c, fmh_number=WO-202611-0013
+2026-11-18 21:21:26Z  op 94062d31  Wrote webhook receipt f920f7fd-95e3-f111-84e8-7ced8d6ee6ce (WEBHOOK-D13-CONTROL 162125) to Dataverse
+2026-11-18 21:21:27Z  op 5af1c42e  Webhook received Create on fmh_workorder 936262fd-95e3-f111-84e8-7ced8d6ee67c - stage 40, mode sync, depth 1, correlation f9d8fa12-0489-4cfc-8fe3-e926eed423f6, initiating user 3ea5bf23-8ecf-f111-a05a-000d3a597414
+2026-11-18 21:21:27Z  op 5af1c42e  Target: fmh_workorder 936262fd-95e3-f111-84e8-7ced8d6ee67c | fmh_name=ROLLBACK-TEST 162125, fmh_escalated=False, fmh_workorderid=936262fd-95e3-f111-84e8-7ced8d6ee67c, fmh_number=WO-202611-0014
+2026-11-18 21:21:27Z  op 5af1c42e  Wrote webhook receipt fa20f7fd-95e3-f111-84e8-7ced8d6ee6ce (WEBHOOK-ROLLBACK-TEST 162125) to Dataverse

@@ -1,0 +1,9 @@
+﻿[11:53:56] Created key fmh_ErpPartNumberKey on [fmh_erppartnumber] -> Dataverse queues a system job to build the unique index
+[11:53:58] Created key fmh_VendorSkuKey on [fmh_vendor + fmh_vendorsku] -> Dataverse queues a system job to build the unique index
+[11:54:17] fmh_ErpPartNumberKey=Pending
+[11:54:32] fmh_VendorSkuKey=Pending  fmh_ErpPartNumberKey=Pending
+[11:54:47] fmh_VendorSkuKey=Pending  fmh_ErpPartNumberKey=Pending
+[11:55:03] fmh_VendorSkuKey=Pending  fmh_ErpPartNumberKey=Pending
+[11:55:18] fmh_VendorSkuKey=Active  fmh_ErpPartNumberKey=Active
+[11:55:18] FINAL fmh_VendorSkuKey [fmh_vendor, fmh_vendorsku] status=Active | index job finished (AsyncJob is cleared once the key is Active)
+[11:55:18] FINAL fmh_ErpPartNumberKey [fmh_erppartnumber] status=Active | index job finished (AsyncJob is cleared once the key is Active)

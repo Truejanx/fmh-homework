@@ -1,0 +1,12 @@
+﻿GET https://fmhdevcliff26.crm.dynamics.com/api/data/v9.2/fmh_parts?$select=fmh_erppartnumber,fmh_name,fmh_vendor,fmh_vendorsku&$deltatoken=3144281%2111%2f19%2f2026%2017%3a00%3a34
+Prefer: odata.track-changes
+
+  new/updated  P-10334   name='Air Filter 1/2in v2' id=dbebec1c-3ae4-f111-84ea-7ced8d6eecf6
+  new/updated  P-10489   name='Air Filter 1/2in v2' id=8eecec1c-3ae4-f111-84ea-7ced8d6eecf6
+  new/updated  P-10585   name='Air Filter 1/2in v2' id=faecec1c-3ae4-f111-84ea-7ced8d6eecf6
+  new/updated  P-10973   name='Air Filter 1/2in v2' id=cf50de28-3ae4-f111-84ea-7ced8d6eecf6
+  new/updated  P-11702   name='Air Filter 1/2in v2' id=2288d134-3ae4-f111-84ea-7ced8d6eecf6
+  $deletedEntity id=0888d134-3ae4-f111-84ea-7ced8d6eecf6 reason=deleted
+
+Result: 5 new/updated, 1 deleted
+@odata.deltaLink saved to delta-link.txt -> $deltatoken=3144296%2111%2f19%2f2026%2017%3a08%3a35

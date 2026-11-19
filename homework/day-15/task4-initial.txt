@@ -1,0 +1,3 @@
+RetrieveEntityChanges on fmh_part at 2026-11-19 17:00:31Z - NO token: initial sync (returns every row)
+Result: 2002 NewOrUpdatedItem, 0 RemovedOrDeletedItem
+New token saved to sync-token.txt: 3144281!11/19/2026 17:00:32

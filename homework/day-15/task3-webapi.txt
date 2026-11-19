@@ -1,0 +1,24 @@
+﻿== 10 upserts by alternate key (PATCH fmh_parts(fmh_erppartnumber='...'), Prefer: return=representation -> 201 created / 200 updated) ==
+200 P-10045    UPDATED id=cdf1f116-3ae4-f111-84ea-7ced8d6eecf6 name='Pump Seal 1in (WebAPI)'
+200 P-10046    UPDATED id=cef1f116-3ae4-f111-84ea-7ced8d6eecf6 name='Air Filter 1/2in (WebAPI)'
+200 P-10047    UPDATED id=cff1f116-3ae4-f111-84ea-7ced8d6eecf6 name='Air Filter 20x25 (WebAPI)'
+200 P-10048    UPDATED id=d0f1f116-3ae4-f111-84ea-7ced8d6eecf6 name='Fuse 1in (WebAPI)'
+200 P-10049    UPDATED id=d1f1f116-3ae4-f111-84ea-7ced8d6eecf6 name='Capacitor 10A (WebAPI)'
+200 P-10050    UPDATED id=d2f1f116-3ae4-f111-84ea-7ced8d6eecf6 name='Fan Blade 1in (WebAPI)'
+200 P-10051    UPDATED id=d3f1f116-3ae4-f111-84ea-7ced8d6eecf6 name='Valve Actuator XL (WebAPI)'
+200 P-10052    UPDATED id=d4f1f116-3ae4-f111-84ea-7ced8d6eecf6 name='Valve Actuator 3/4in (WebAPI)'
+200 P-10053    UPDATED id=d5f1f116-3ae4-f111-84ea-7ced8d6eecf6 name='Air Filter 24x24 (WebAPI)'
+201 P-20000    CREATED id=1b2f7594-3ae4-f111-84e8-6045bd07a47f name='Expansion Tank 2gal (WebAPI new)'
+
+== If-None-Match: * = create-only. P-10045 already exists, so Dataverse refuses instead of overwriting ==
+412 P-10045   If-None-Match: * REFUSED  A record with matching key values already exists.
+== Same header on a key that doesn't exist yet (observed: 404 - on a KEY url If-None-Match only guards, it doesn't create) ==
+404 P-20001   If-None-Match: * REFUSED  A record with the specified key values does not exist in fmh_part entity
+== Create-only that works with a key: POST with the key column in the body; a duplicate is rejected ==
+201 P-20001   POST try 1 CREATED id=ab7ebb95-3ae4-f111-84ea-7ced8d6eecf6
+412 P-20001   POST try 2 REFUSED  Entity Key Vendor + Vendor SKU violated. A record with the same value for Vendor, Vendor SKU already exists. A duplicate record cannot be created. Select one or more unique values and try again. (0x80060892)
+
+== Bonus: If-Match: * = update-only. P-29999 doesn't exist, so nothing is created ==
+404 P-29999   If-Match: * REFUSED  A record with the specified key values does not exist in fmh_part entity
+
+Check: P-10045 name is still 'Pump Seal 1in (WebAPI)' (the create-only call did not overwrite it)

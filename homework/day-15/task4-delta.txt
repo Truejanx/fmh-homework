@@ -1,0 +1,9 @@
+RetrieveEntityChanges on fmh_part at 2026-11-19 17:08:32Z - since token 3144281!11/19/2026 17:00:32
+  NewOrUpdatedItem    P-10334   name='Air Filter 1/2in v2' id=dbebec1c-3ae4-f111-84ea-7ced8d6eecf6
+  NewOrUpdatedItem    P-10489   name='Air Filter 1/2in v2' id=8eecec1c-3ae4-f111-84ea-7ced8d6eecf6
+  NewOrUpdatedItem    P-10585   name='Air Filter 1/2in v2' id=faecec1c-3ae4-f111-84ea-7ced8d6eecf6
+  NewOrUpdatedItem    P-10973   name='Air Filter 1/2in v2' id=cf50de28-3ae4-f111-84ea-7ced8d6eecf6
+  NewOrUpdatedItem    P-11702   name='Air Filter 1/2in v2' id=2288d134-3ae4-f111-84ea-7ced8d6eecf6
+  RemovedOrDeletedItem id=0888d134-3ae4-f111-84ea-7ced8d6eecf6 (only the ID is returned)
+Result: 5 NewOrUpdatedItem, 1 RemovedOrDeletedItem
+New token saved to sync-token.txt: 3144296!11/19/2026 17:08:33

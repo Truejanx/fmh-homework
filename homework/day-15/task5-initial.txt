@@ -1,0 +1,7 @@
+﻿GET https://fmhdevcliff26.crm.dynamics.com/api/data/v9.2/fmh_parts?$select=fmh_erppartnumber,fmh_name,fmh_vendor,fmh_vendorsku
+Prefer: odata.track-changes
+
+Initial sync: 2002 rows returned (not listed). This is the baseline.
+
+Result: 2002 new/updated, 0 deleted
+@odata.deltaLink saved to delta-link.txt -> $deltatoken=3144281%2111%2f19%2f2026%2017%3a00%3a34

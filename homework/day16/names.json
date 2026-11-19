@@ -1,0 +1,12 @@
+{
+    "func":  "func-fmh-pricing-ljf6u",
+    "plan":  "asp-fmh-pricing",
+    "container":  "deploy-pricing",
+    "keyVault":  "kv-fmh-dev-3dba0",
+    "host":  "func-fmh-pricing-ljf6u.azurewebsites.net",
+    "principalId":  "00dc61cf-4319-4d33-aeff-446fb41d8cbf",
+    "apiAppId":  "a80fc19c-6ca9-4d6d-958a-dfe3aa23933d",
+    "scopeId":  "e990e0a9-2fb2-4725-b4f4-43fa07681d37",
+    "connectorAppId":  "b291d2a5-7c95-4dd0-aaab-6f0ce82f4148",
+    "tenantId":  "adbe50e1-0aa3-42fe-94e0-7053a07c06bf"
+}

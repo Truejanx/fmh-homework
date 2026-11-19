@@ -1,0 +1,45 @@
+﻿FMH - P1 Notifier run 08584064860365280287597818576CU22 (WO-202611-0012 raised to P1)
+
+Asset_Name_Safe              Succeeded
+Catch                        Skipped
+Compose                      Succeeded
+Condition                    Succeeded
+Filter_array                 Skipped
+Finally                      Succeeded
+Get_a_row_by_ID              Succeeded
+Get_part_price               Succeeded
+Initialize_variable          Succeeded
+Initialize_varSlaHours       Succeeded
+Local_Time                   Succeeded
+Perform_an_unbound_action    Succeeded
+Run_a_Child_Flow             Succeeded
+Run_Link                     Succeeded
+Set_variable                 Skipped
+Short_Number                 Succeeded
+SLA_Due                      Succeeded
+Terminate                    Skipped
+Try                          Succeeded
+
+--- Get_part_price INPUTS ---
+operationId=GetPartPrice
+parameters={"sku":"GRA-319131","vendorId":"V01"}
+
+--- Get_part_price OUTPUTS (transformed by policies + script.csx) ---
+statusCode=200
+{
+    "sku":  "GRA-319131",
+    "vendorId":  "V01",
+    "vendorName":  "Grainger",
+    "unitPrice":  327.72,
+    "currency":  "USD",
+    "inStock":  true,
+    "leadTimeDays":  4,
+    "apiVersion":  "v2",
+    "client":  "fmh-power-platform",
+    "caller":  "entra:Clifton Bradshaw III",
+    "transformedBy":  "script.csx"
+}
+
+--- In-app notification body ---
+Asset: Chiller B · Due: 2026-11-20T00:40:52.4648291Z · https://make.powerautomate.com/environments/ba0894ab-0a84-ecb0-8cfc-5ade5bec6914/flows/680c3b36-f491-38cc-aadb-585b91ba30e8/runs/08584064860365280287597818576CU22 · Part GRA-319131: 327.72 USD (Grainger)
+

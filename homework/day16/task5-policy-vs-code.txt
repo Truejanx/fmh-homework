@@ -1,0 +1,20 @@
+﻿Day 16 - does the Set property (Response) policy run when custom code handles the operation?
+
+A) Connector WITH script.csx (first version, which passed the response through unchanged): no "currency" in the response.
+B) Throwaway connector "FMH Pricing PolicyTest": same 3 policies, NO script ->
+== GetPartPrice (policies + script)  GET {runtime}/prices/GRA-319131 -> 200
+{
+  "part_sku": "GRA-319131",
+  "vendor_id": "V01",
+  "vendor_name": "Grainger",
+  "unit_price_cents": 32772,
+  "in_stock": true,
+  "api_version": "v2",
+  "x_fmh_client": "fmh-power-platform",
+  "caller": "apikey",
+  "lead_time_days": 4,
+  "currency": "USD"
+}
+
+Conclusion: request policies (Set HTTP header, Route request) still run with custom code; the RESPONSE policy (Set property) does not,
+because the code produces the response ("When you use code, it takes precedence over the codeless definition"). script.csx now defaults currency to USD itself.

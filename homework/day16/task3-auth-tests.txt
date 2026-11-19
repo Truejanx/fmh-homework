@@ -1,0 +1,12 @@
+﻿Vendor Pricing API: https://func-fmh-pricing-ljf6u.azurewebsites.net/api   (Easy Auth = AllowAnonymous + CallerAuth in code)
+
+Test token claims (no signature shown): aud=a80fc19c-6ca9-4d6d-958a-dfe3aa23933d iss=https://login.microsoftonline.com/adbe50e1-0aa3-42fe-94e0-7053a07c06bf/v2.0 azp=fc9ee1a7-0ba6-4478-8438-0d3224783c1c ver=2.0
+
+1. No credentials                                          401  
+2. Forged X-MS-CLIENT-PRINCIPAL-ID header, no token        401  
+3. Wrong API key                                           401  
+4. Correct API key (from Key Vault)                        200  {"part_sku":"GRA-319131","vendor_id":"V01","vendor_name":"Grainger","unit_price_cents":32772,"in_stock":true,"api_version":"v1","x_fmh_client":null,"c
+5. Entra token for the WRONG audience (Dataverse)          401  
+6. Entra token for api://<pricing API> (allowed client)    200  {"part_sku":"GRA-319131","vendor_id":"V01","vendor_name":"Grainger","unit_price_cents":32772,"in_stock":true,"api_version":"v1","x_fmh_client":null,"c
+7. Same token, v2 route                                    200  {"part_sku":"GRA-319131","vendor_id":"V03","vendor_name":"Ferguson","unit_price_cents":48670,"in_stock":true,"api_version":"v2","x_fmh_client":null,"c
+8. swagger.json (anonymous, real host substituted)         200  { "swagger": "2.0", "info": { "title": "FMH Vendor Pricing", "description": "Part prices and vendor list from the FMH Vendor Pricing API (Azure Functi

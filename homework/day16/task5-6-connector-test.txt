@@ -1,0 +1,33 @@
+﻿Connector new_fmh-20vendor-20pricing-20apikey -> connection 'Day16 script test' status=Connected
+Runtime URL: https://ba0894ab-0a84-ecb0-8cfc-5ade5bec6914.04.custom.usa002.azure-apihub.net/apim/new-5ffmh-20vendor-20pricing-20apikey-5f68d9b859a479b0cd/0ae3e587ef9344e1aa4f847ded416df4
+
+== GetPartPrice (policies + script)  GET {runtime}/prices/GRA-319131 -> 200
+{
+  "sku": "GRA-319131",
+  "vendorId": "V01",
+  "vendorName": "Grainger",
+  "unitPrice": 327.72,
+  "currency": "USD",
+  "inStock": true,
+  "leadTimeDays": 4,
+  "apiVersion": "v2",
+  "client": "fmh-power-platform",
+  "caller": "apikey",
+  "transformedBy": "script.csx"
+}
+== GetPartPrice with vendorId from the dynamic list  GET {runtime}/prices/FER-350557?vendorId=V03 -> 200
+{
+  "sku": "FER-350557",
+  "vendorId": "V03",
+  "vendorName": "Ferguson",
+  "unitPrice": 451.17,
+  "currency": "USD",
+  "inStock": true,
+  "leadTimeDays": 7,
+  "apiVersion": "v2",
+  "client": "fmh-power-platform",
+  "caller": "apikey",
+  "transformedBy": "script.csx"
+}
+== ListVendors (script passes it through unchanged)  GET {runtime}/vendors -> 200
+[{"id":"V01","name":"Grainger"},{"id":"V02","name":"Fastenal"},{"id":"V03","name":"Ferguson"},{"id":"V04","name":"Johnstone Supply"},{"id":"V05","name":"MSC Industrial"},{"id":"V06","name":"HD Supply"},{"id":"V07","name":"Carrier Parts"},{"id":"V08","name":"Trane Supply"}]

@@ -1,0 +1,10 @@
+﻿{
+    "account":  "fmh-foundry-c5hgi",
+    "rg":  "rg-fmh-dev",
+    "subscription":  "f4ca9ab3-4d4e-41e0-bd45-75e6ac074cb4",
+    "accountPrincipalId":  "7fc6541d-5c4a-4ad7-ba94-5cfe3ef33f36",
+    "projectPrincipalId":  "54443208-caeb-49b3-9816-86d3602671af",
+    "project":  "fmh-agents",
+    "clientAppId":  "ce85f844-8401-433e-a397-502d17338afa",
+    "agentActivityEndpoint":  "https://fmh-foundry-c5hgi.services.ai.azure.com/api/projects/fmh-agents/agents/parts-forecaster/endpoint/protocols/activityprotocol"
+}

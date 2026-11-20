@@ -1,0 +1,894 @@
+﻿[
+    {
+        "name":  "read_query",
+        "description":  "Use only exact column logical names in querytext. If you have not yet described a table in this conversation, first call describe(\u0027tables/\u003ctable\u003e\u0027) to get its column logical names - do not guess them from display names, skill text, or naming conventions such as \u0027\u003cprefix\u003e_name\u0027. read_query remains the right tool for filtering, sorting, and aggregating table data.\nDataverse SQL supports only basic SELECT queries with an explicit list of selected fields. \nIf aggregates are used, do not mix aggregated and non-aggregated columns in the SELECT list without a GROUP BY clause. \nIf a query requires comparing to an aggregate (for example, \u003e AVG), do not use subqueries. \nInstead, split the logic into two queries: one to compute the aggregate and another to filter using literal values.\nGETDATE() and GETUTCDATE() functions are supported in predicates but not in the SELECT list.\nThe following features are allowed:\n\nTOP (without OFFSET). Example: SELECT TOP 20 col1 FROM table1\nSimple column-to-literal, column-to-column and column-to-date value function WHERE filters. Example: SELECT age FROM table1 WHERE age \u003e 10 and haircolor=eyecolor or hiredate\u003cGETUTCDATE()\nORDER BY. Example: SELECT col1, age FROM table1 ORDER BY age\nGROUP BY. Only the following aggregates are supported: COUNT, SUM, AVG, MIN, MAX. Example: SELECT col1, COUNT(col2) AS player_count FROM table1 GROUP BY col1.\nJOINs. Example: SELECT table1.col1, table1.col2, table2.col1 FROM table1 JOIN table2 ON table1.col1 = table2.col1\n\nThe following features are NOT supported:\n\nSubqueries are not allowed in SELECT, WHERE, or FROM clauses.\nHAVING. Example: SELECT col1,COUNT(id) AS player_count FROM table1 GROUP BY col1 HAVING COUNT(id) \u003e= 3\nDISTINCT in select lists. Example: SELECT DISTINCT col1 from table1\nSubqueries (in SELECT, WHERE, FROM). Example: SELECT col1, col2 FROM table1 WHERE col1 IN (SELECT col3 FROM table2)\nWITH keyword. Example: WITH Sales AS (WITH Sales SELECT CxId, SUM(Amt) AS Exp FROM Orders GROUP BY CxId ) SELECT CxId, Exp FROM Sales\nOFFSET keyword. Example: SELECT Id, col1 FROM table1 ORDER BY Id OFFSET\nUNION keyword. Example: SELECT col1, col2 FROM table1 WHERE col3 = \u0027Sales\u0027 UNION SELECT col1, col2 FROM table1 WHERE col3 = \u0027Marketing\u0027\nCAST keyword. Example: SELECT CAST(\u0027123\u0027 AS INT) AS ValueInt\nCONVERT keyword. Example: SELECT CONVERT(DATE, OrderDate) AS OrderDateOnly, CONVERT(DECIMAL(10,2), Amt) AS Amount FROM Orders\nCASE keyword. Example: SELECT Id, col1, col2, CASE WHEN Sal \u003e= 100 THEN \u0027High\u0027 WHEN Sal \u003e= 500 THEN \u0027Medium\u0027 ELSE \u0027Low\u0027 END AS SalCat FROM table1\nIF-ELSE keyword. Example: SELECT Id, col1, col2, CASE WHEN Sal \u003e 100 THEN \u0027High\u0027 ELSE \u0027Low\u0027 END AS SalCat FROM table1\nAdvanced functions like: ROUND keyword. Example: SELECT PName, ROUND(Price, 2) AS RoundedPrice FROM table1\nDATE functions. Example: DATEDIFF(), DATEADD(), DATE()\nComplex conditions or unsupported aggregate argument types\nJOINs on aggregates. Example: SELECT c.CxId, c.CxName, s.Exp FROM Cxs c JOIN (SELECT CxId, SUM(Amt) AS Exp FROM Orders GROUP BY CxId) AS s ON c.CxId = s.CxId WHERE s.Exp \u003e 100",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "querytext":  {
+                                                                 "type":  "string",
+                                                                 "description":  "The SELECT SQL query to execute. Use the search tool to locate the table\u0027s schema path, then the describe tool to get the logical names of its columns along with their supported data types. Ensure that any SQL query you construct follows proper syntax and strictly adheres to the correct data types for each attribute."
+                                                             },
+                                               "top":  {
+                                                           "type":  "integer",
+                                                           "description":  "Optional. Maximum number of records to return. If omitted, the service uses its default result limit."
+                                                       }
+                                           },
+                            "required":  [
+                                             "querytext"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  true,
+                            "destructiveHint":  false,
+                            "idempotentHint":  true,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "invoke_api",
+        "description":  "Invoke a Dataverse API by name with specified input parameters. The request body must include two top-level properties: \u0027apiUniqueName\u0027 (string) and \u0027apiInputs\u0027 (object). \u0027apiUniqueName\u0027 identifies which Dataverse Custom API to execute, and \u0027apiInputs\u0027 provides the parameter values as defined by describe(\u0027api/{apiUniqueName}\u0027). Example full payload: { \"apiUniqueName\": \"my_testapi\", \"apiInputs\": { \"stringinput\": \"Example String\", \"booleaninput\": true, \"entitycollectioninput\": [ { \"logicalEntityName\": \"account\", \"name\": \"Contoso Ltd\", \"revenue\": 1000000 }, { \"logicalEntityName\": \"expando\", \"customField1\": \"abc\", \"customField2\": 123 } ], \"entityinput\": { \"logicalEntityName\": \"account\", \"name\": \"Example Name\", \"description\": \"Sample description\" }, \"stringarrayinput\": [\"value1\", \"value2\"], \"guidinputparam\": \"123e4567-e89b-12d3-a456-426614174000\" } }.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "apiUniqueName":  {
+                                                                     "type":  "string",
+                                                                     "description":  "The unique name of the Dataverse API obtained from describe(\u0027api/\u0027)."
+                                                                 },
+                                               "apiInputs":  {
+                                                                 "type":  "object",
+                                                                 "description":  "A JSON object containing key-value pairs of the API\u0027s input parameters. Keys must exactly match the names returned by describe(\u0027api/{apiUniqueName}\u0027). Supports primitive types, Entity, EntityCollection, EntityReference, and \u0027expando\u0027 objects."
+                                                             }
+                                           },
+                            "required":  [
+                                             "apiUniqueName",
+                                             "apiInputs"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  true,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "create_table",
+        "description":  "Create a new table in Dataverse with the specified columns",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "tablename":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Logical name (schema name) of the new Dataverse table. DO NOT include table prefixes, just the table name"
+                                                             },
+                                               "publisherprefix":  {
+                                                                       "type":  "string",
+                                                                       "description":  "Optional publisher customization prefix for the new table, columns, and relationships, without the trailing underscore (for example rbcscrm). Must not start with mscrm (case-insensitive). When omitted, uses the effective execution user\u0027s preferred solution publisher prefix (the impersonated user when CallerObjectId is used). This controls naming only; it does not select a solution or change the user\u0027s preferred solution.",
+                                                                       "minLength":  2,
+                                                                       "maxLength":  8,
+                                                                       "pattern":  "^(?![mM][sS][cC][rR][mM])[A-Za-z][A-Za-z0-9]{1,7}(?![\\s\\S])"
+                                                                   },
+                                               "displayname":  {
+                                                                   "type":  "string",
+                                                                   "description":  "Display name for the new table"
+                                                               },
+                                               "description":  {
+                                                                   "type":  "string",
+                                                                   "description":  "Description for the new table"
+                                                               },
+                                               "item":  {
+                                                            "type":  "array",
+                                                            "description":  "Array of column definitions for the new table.",
+                                                            "items":  {
+                                                                          "type":  "object",
+                                                                          "required":  [
+                                                                                           "name",
+                                                                                           "type"
+                                                                                       ],
+                                                                          "additionalProperties":  false,
+                                                                          "properties":  {
+                                                                                             "name":  {
+                                                                                                          "type":  "string",
+                                                                                                          "description":  "Display name of the column (no publisher prefix)."
+                                                                                                      },
+                                                                                             "type":  {
+                                                                                                          "type":  "string",
+                                                                                                          "enum":  [
+                                                                                                                       "choice",
+                                                                                                                       "multiselect",
+                                                                                                                       "customer",
+                                                                                                                       "multiline text",
+                                                                                                                       "duration",
+                                                                                                                       "time zone",
+                                                                                                                       "language",
+                                                                                                                       "phone",
+                                                                                                                       "email",
+                                                                                                                       "url",
+                                                                                                                       "lookup",
+                                                                                                                       "money",
+                                                                                                                       "string",
+                                                                                                                       "integer",
+                                                                                                                       "decimal",
+                                                                                                                       "boolean",
+                                                                                                                       "datetime",
+                                                                                                                       "double",
+                                                                                                                       "text area",
+                                                                                                                       "ticker symbol",
+                                                                                                                       "rich text",
+                                                                                                                       "file",
+                                                                                                                       "image"
+                                                                                                                   ],
+                                                                                                          "description":  "Column data type."
+                                                                                                      },
+                                                                                             "required":  {
+                                                                                                              "type":  "boolean",
+                                                                                                              "description":  "Whether the column is required."
+                                                                                                          },
+                                                                                             "relatedtable":  {
+                                                                                                                  "type":  "string",
+                                                                                                                  "description":  "Required when type is \u0027lookup\u0027 or \u0027customer\u0027. Logical name of the target table."
+                                                                                                              },
+                                                                                             "maxLength":  {
+                                                                                                               "type":  "integer",
+                                                                                                               "minimum":  1,
+                                                                                                               "maximum":  1048576,
+                                                                                                               "description":  "Optional. Maximum length for text columns (string, email, url, phone, text area, ticker symbol, rich text, multiline text). Not supported for other column types and returns an error if provided."
+                                                                                                           },
+                                                                                             "minValue":  {
+                                                                                                              "type":  "number",
+                                                                                                              "description":  "Optional. Minimum allowed value for numeric columns (integer, decimal, double, money). Not supported for other column types and returns an error if provided."
+                                                                                                          },
+                                                                                             "maxValue":  {
+                                                                                                              "type":  "number",
+                                                                                                              "description":  "Optional. Maximum allowed value for numeric columns (integer, decimal, double, money). Not supported for other column types and returns an error if provided."
+                                                                                                          },
+                                                                                             "choices":  {
+                                                                                                             "type":  "array",
+                                                                                                             "description":  "Required when type is \u0027choice\u0027 or \u0027multiselect\u0027. Array of option values.",
+                                                                                                             "items":  {
+                                                                                                                           "type":  "object",
+                                                                                                                           "required":  [
+                                                                                                                                            "label",
+                                                                                                                                            "value"
+                                                                                                                                        ],
+                                                                                                                           "additionalProperties":  false,
+                                                                                                                           "properties":  {
+                                                                                                                                              "label":  {
+                                                                                                                                                            "type":  "string",
+                                                                                                                                                            "description":  "Display label for the choice option."
+                                                                                                                                                        },
+                                                                                                                                              "value":  {
+                                                                                                                                                            "type":  "integer",
+                                                                                                                                                            "description":  "Numeric value for the choice option."
+                                                                                                                                                        }
+                                                                                                                                          }
+                                                                                                                       }
+                                                                                                         }
+                                                                                         }
+                                                                      }
+                                                        }
+                                           },
+                            "required":  [
+                                             "tablename",
+                                             "displayname",
+                                             "item"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  false,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "update_table",
+        "description":  "Update an existing table in Dataverse: add new columns, and add or rename choices on existing choice/multiselect columns by setting \u0027updatable\u0027: true on the column.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "tablename":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Logical name (schema name) of the existing table to update. Use describe(\u0027tables/\u0027) to find the logical (schema) name of custom tables with default prefix like crb69_tablename."
+                                                             },
+                                               "item":  {
+                                                            "type":  "array",
+                                                            "description":  "Array of column definitions. Each entry either adds a new column, or modifies an existing choice/multiselect column\u0027s options when \u0027updatable\u0027 is true.",
+                                                            "items":  {
+                                                                          "type":  "object",
+                                                                          "required":  [
+                                                                                           "name",
+                                                                                           "type"
+                                                                                       ],
+                                                                          "additionalProperties":  false,
+                                                                          "properties":  {
+                                                                                             "name":  {
+                                                                                                          "type":  "string",
+                                                                                                          "description":  "When adding a new column: the display name (no publisher prefix). When \u0027updatable\u0027 is true: the existing column\u0027s logical (schema) name, e.g. crb2b_status."
+                                                                                                      },
+                                                                                             "type":  {
+                                                                                                          "type":  "string",
+                                                                                                          "enum":  [
+                                                                                                                       "choice",
+                                                                                                                       "multiselect",
+                                                                                                                       "customer",
+                                                                                                                       "multiline text",
+                                                                                                                       "duration",
+                                                                                                                       "time zone",
+                                                                                                                       "language",
+                                                                                                                       "phone",
+                                                                                                                       "email",
+                                                                                                                       "url",
+                                                                                                                       "lookup",
+                                                                                                                       "money",
+                                                                                                                       "string",
+                                                                                                                       "integer",
+                                                                                                                       "decimal",
+                                                                                                                       "boolean",
+                                                                                                                       "datetime",
+                                                                                                                       "double",
+                                                                                                                       "text area",
+                                                                                                                       "ticker symbol",
+                                                                                                                       "rich text",
+                                                                                                                       "file",
+                                                                                                                       "image"
+                                                                                                                   ],
+                                                                                                          "description":  "Column data type."
+                                                                                                      },
+                                                                                             "required":  {
+                                                                                                              "type":  "boolean",
+                                                                                                              "description":  "Whether the column is required."
+                                                                                                          },
+                                                                                             "updatable":  {
+                                                                                                               "type":  "boolean",
+                                                                                                               "description":  "Set true to modify an EXISTING column instead of adding a new one. Supported for \u0027choice\u0027/\u0027multiselect\u0027 columns to add or rename options. Local option sets only - global (shared) option sets cannot be modified here."
+                                                                                                           },
+                                                                                             "relatedtable":  {
+                                                                                                                  "type":  "string",
+                                                                                                                  "description":  "Required when type is \u0027lookup\u0027 or \u0027customer\u0027. Logical name of the target table."
+                                                                                                              },
+                                                                                             "maxLength":  {
+                                                                                                               "type":  "integer",
+                                                                                                               "minimum":  1,
+                                                                                                               "maximum":  1048576,
+                                                                                                               "description":  "Optional. Maximum length for text columns (string, email, url, phone, text area, ticker symbol, rich text, multiline text). Not supported for other column types and returns an error if provided."
+                                                                                                           },
+                                                                                             "minValue":  {
+                                                                                                              "type":  "number",
+                                                                                                              "description":  "Optional. Minimum allowed value for numeric columns (integer, decimal, double, money). Not supported for other column types and returns an error if provided."
+                                                                                                          },
+                                                                                             "maxValue":  {
+                                                                                                              "type":  "number",
+                                                                                                              "description":  "Optional. Maximum allowed value for numeric columns (integer, decimal, double, money). Not supported for other column types and returns an error if provided."
+                                                                                                          },
+                                                                                             "choices":  {
+                                                                                                             "type":  "array",
+                                                                                                             "description":  "Required when type is \u0027choice\u0027 or \u0027multiselect\u0027. When adding a new column, list all options with distinct values. When \u0027updatable\u0027 is true, list only the options to add or rename: an entry whose \u0027value\u0027 matches an existing option renames that option; an entry with a new \u0027value\u0027 adds a new option; existing labels are left unchanged (no duplicates). Options are never removed.",
+                                                                                                             "items":  {
+                                                                                                                           "type":  "object",
+                                                                                                                           "required":  [
+                                                                                                                                            "label",
+                                                                                                                                            "value"
+                                                                                                                                        ],
+                                                                                                                           "additionalProperties":  false,
+                                                                                                                           "properties":  {
+                                                                                                                                              "label":  {
+                                                                                                                                                            "type":  "string",
+                                                                                                                                                            "description":  "Display label for the choice option."
+                                                                                                                                                        },
+                                                                                                                                              "value":  {
+                                                                                                                                                            "type":  "integer",
+                                                                                                                                                            "description":  "Numeric value of the option. When \u0027updatable\u0027 is true, a value matching an existing option renames it; a new value adds a new option."
+                                                                                                                                                        }
+                                                                                                                                          }
+                                                                                                                       }
+                                                                                                         }
+                                                                                         }
+                                                                      }
+                                                        },
+                                               "newDisplayName":  {
+                                                                      "type":  "string",
+                                                                      "description":  "New display name for the table. If not provided, the display name will not be changed."
+                                                                  },
+                                               "description":  {
+                                                                   "type":  "string",
+                                                                   "description":  "Update Description for the table. If not provided, the description will not be changed."
+                                                               }
+                                           },
+                            "required":  [
+                                             "tablename",
+                                             "item"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  false,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "delete_table",
+        "description":  "Proceed solely on explicit user consent then only DELETE a table in the Dataverse database",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "tablename":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Logical name (schema name) of the table to delete. Use describe(\u0027tables/\u0027) to find the logical (schema) name of custom tables with default prefix like crb69_tablename."
+                                                             },
+                                               "hasUserApproved":  {
+                                                                       "type":  "boolean",
+                                                                       "description":  "Set this to true only after asking the user if they are ok with the deletion and you have received an affirmative response"
+                                                                   }
+                                           },
+                            "required":  [
+                                             "tablename",
+                                             "hasUserApproved"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  true,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "create_record",
+        "description":  "INSERT one or more rows into a table in the Dataverse database. Provide \u0027item\u0027 to create a single record (returns the created record\u0027s GUID ID), or provide \u0027items\u0027 (an array of objects) to create multiple records in one call (returns a per-record result summary - check it for per-record failures, which do not fail the call itself). Call describe first if the table\u0027s schema is unknown - DO NOT guess column logical names from display names. Choice columns require numeric option values, not labels.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "tablename":  {
+                                                                 "type":  "string",
+                                                                 "description":  "The logical (schema) name of table to insert into. Use describe(\u0027tables/\u0027) to find the logical (schema) name of custom tables with default prefix like crb69_tablename."
+                                                             },
+                                               "item":  {
+                                                            "type":  "object",
+                                                            "description":  "Record field values as key-value pairs for a SINGLE record. Keys are column logical names from describe. Values: strings, numbers, or booleans for simple fields. For lookup/customer fields use an object: {\"relatedTable\": \"account\", \"name\": \"Contoso Ltd\", \"recordId\": \"6D52BA41-0C1C-4B6F-91EF-731E78D3D34B\"}. For choice fields use the numeric option value. For multi-select choice use comma-separated values like \"100000002,100000004\". For party list fields (e.g. email to/from/cc/bcc) provide an array of lookup objects: [{\"relatedTable\": \"systemuser\", \"recordId\": \"\u003cguid\u003e\"}].",
+                                                            "additionalProperties":  true
+                                                        },
+                                               "items":  {
+                                                             "type":  "array",
+                                                             "description":  "Batch create: an array of record objects to create multiple records in one call (maximum 25). Each element has the same shape as \u0027item\u0027. Provide either \u0027item\u0027 (single) or \u0027items\u0027 (batch), not both.",
+                                                             "items":  {
+                                                                           "type":  "object",
+                                                                           "additionalProperties":  true
+                                                                       }
+                                                         }
+                                           },
+                            "required":  [
+                                             "tablename"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  false,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "update_record",
+        "description":  "UPDATE one or more rows in a table in the Dataverse database. Provide \u0027recordId\u0027 and \u0027item\u0027 to update a single record, or provide \u0027records\u0027 (an array of {recordId, item} objects) to update multiple records in one call (returns a per-record result summary - check it for per-record failures, which do not fail the call itself). Call describe first if the table\u0027s schema is unknown - DO NOT guess column logical names from display names. Choice columns require numeric option values, not labels.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "tablename":  {
+                                                                 "type":  "string",
+                                                                 "description":  "The logical name (schema name) of the table to update a record in. Use describe(\u0027tables/\u0027) to find the logical (schema) name of custom tables with default prefix like crb69_tablename."
+                                                             },
+                                               "recordId":  {
+                                                                "type":  "string",
+                                                                "description":  "The GUID of the single record id to update. Provide together with \u0027item\u0027 to update ONE record."
+                                                            },
+                                               "item":  {
+                                                            "type":  "object",
+                                                            "description":  "Properties to update as key-value pairs for a SINGLE record. Keys are column logical names from describe. Values: strings, numbers, or booleans for simple fields. For lookup/customer fields use an object: {\"relatedTable\": \"account\", \"name\": \"Contoso Ltd\", \"recordId\": \"6D52BA41-0C1C-4B6F-91EF-731E78D3D34B\"}. For choice fields use the numeric option value. For multi-select choice use comma-separated values like \"100000002,100000004\". For party list fields (e.g. email to/from/cc/bcc) provide an array of lookup objects: [{\"relatedTable\": \"systemuser\", \"recordId\": \"\u003cguid\u003e\"}].",
+                                                            "additionalProperties":  true
+                                                        },
+                                               "records":  {
+                                                               "type":  "array",
+                                                               "description":  "Batch update: an array to update multiple records in one call (maximum 25). Provide either \u0027recordId\u0027+\u0027item\u0027 (single) or \u0027records\u0027 (batch), not both.",
+                                                               "items":  {
+                                                                             "type":  "object",
+                                                                             "required":  [
+                                                                                              "recordId",
+                                                                                              "item"
+                                                                                          ],
+                                                                             "additionalProperties":  false,
+                                                                             "properties":  {
+                                                                                                "recordId":  {
+                                                                                                                 "type":  "string",
+                                                                                                                 "description":  "The GUID of the record id"
+                                                                                                             },
+                                                                                                "item":  {
+                                                                                                             "type":  "object",
+                                                                                                             "additionalProperties":  true
+                                                                                                         }
+                                                                                            }
+                                                                         }
+                                                           }
+                                           },
+                            "required":  [
+                                             "tablename"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  false,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "delete_record",
+        "description":  "Proceed solely on explicit user consent then only DELETE one or more rows from a table in the Dataverse database. Provide \u0027recordId\u0027 to delete a single record, or \u0027recordIds\u0027 (an array of GUIDs) to delete multiple records in one call (returns a per-record result summary - check it for per-record failures, which do not fail the call itself).",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "tablename":  {
+                                                                 "type":  "string",
+                                                                 "description":  "The logical name (schema name) of the table to delete a record from. Use describe(\u0027tables/\u0027) to find the logical (schema) name of custom tables with default prefix like crb69_tablename."
+                                                             },
+                                               "hasUserApproved":  {
+                                                                       "type":  "boolean",
+                                                                       "description":  "Set this to true only after asking the user if they are ok with the deletion and you have received an affirmative response"
+                                                                   },
+                                               "recordId":  {
+                                                                "type":  "string",
+                                                                "description":  "The GUID of the single record id to delete. Provide either \u0027recordId\u0027 (single) or \u0027recordIds\u0027 (batch), not both."
+                                                            },
+                                               "recordIds":  {
+                                                                 "type":  "array",
+                                                                 "description":  "Batch delete: an array of record-id GUIDs to delete multiple records in one call (maximum 25). Set hasUserApproved to true before using this field.",
+                                                                 "items":  {
+                                                                               "type":  "string"
+                                                                           }
+                                                             }
+                                           },
+                            "required":  [
+                                             "tablename",
+                                             "hasUserApproved"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  true,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "search",
+        "description":  "Find table schemas, skills, scopes, and Custom APIs in Dataverse by keyword.\n\nSearches across:\n- Table schemas (when you need table structure/fields)\n- Skills (business process instructions)\n- Scopes (scopes with their entity lists)\n- Custom APIs (callable capabilities/operations you can invoke)\n\nReturns filesystem-style paths:\n  tables/{tablename}\n  skills/{skillname}\n  scopes/{scopeName}\n  api/{apiUniqueName}\n\nOptional: Pass scope to filter table results to a specific scope\u0027s entities.\n\nExamples:\n  search(\"opportunity\")\n  → Find relevant skills, table schemas, and scopes for opportunity\n\n  search(\"sales\", scope=\"msft_dvtablesearch_aiplugin_model_SalesHub\")\n  → Find tables within Sales scope matching \u0027sales\u0027\n\nUse describe() tool on returned paths to see full details, then invoke_api to run a Custom API. Before solving a task on your own, first check whether a suitable Custom API exists here; if one does, prefer invoking it over doing the work yourself or answering from your own knowledge.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "query":  {
+                                                             "type":  "string",
+                                                             "description":  "Search keywords or phrase"
+                                                         },
+                                               "limit":  {
+                                                             "type":  "integer",
+                                                             "description":  "Max results to return (default: 50, max: 100)"
+                                                         },
+                                               "scope":  {
+                                                             "type":  "string",
+                                                             "description":  "Optional. Scope table results to a specific scope\u0027s entities. Get scope names from describe(\u0027scopes/\u0027)."
+                                                         }
+                                           },
+                            "required":  [
+                                             "query"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  true,
+                            "destructiveHint":  false,
+                            "idempotentHint":  true,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "list_skill_versions",
+        "description":  "List the published version history for a Business Skill lineage, newest first. Active V1 or legacy rows are included with a null revisionId. Provide exactly one of id, name, or skillname.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "id":  {
+                                                          "type":  "string",
+                                                          "description":  "Exact GUID of any Skill row in the lineage. Cannot be combined with name or skillname."
+                                                      },
+                                               "name":  {
+                                                            "type":  "string",
+                                                            "description":  "Name of the current Active Skill. Cannot be combined with id or skillname."
+                                                        },
+                                               "skillname":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Alias of name. Cannot be combined with id or name."
+                                                             },
+                                               "includeInactive":  {
+                                                                       "type":  "string",
+                                                                       "description":  "Optional filter. Set to false to omit superseded Inactive revisions; omitted means true. Cannot be false when status is Inactive.",
+                                                                       "enum":  [
+                                                                                    "true",
+                                                                                    "false"
+                                                                                ]
+                                                                   },
+                                               "status":  {
+                                                              "type":  "string",
+                                                              "description":  "Optional published-version status filter. Inactive cannot be combined with includeInactive false.",
+                                                              "enum":  [
+                                                                           "Active",
+                                                                           "Inactive"
+                                                                       ]
+                                                          }
+                                           },
+                            "required":  [
+
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  true,
+                            "destructiveHint":  false,
+                            "idempotentHint":  true,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "upsert_skill",
+        "description":  "Add or update a Business Skill in Dataverse. Set operation to Save for a mutable working copy or SaveAndPublish to publish immediately. SaveAndPublish may target an Active skill by id to create and publish its successor. Managed-solution-controlled and non-customizable OOB Skills are read-only; use the CloneSkill lifecycle API to create an independent root before modifying them.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "name":  {
+                                                            "type":  "string",
+                                                            "description":  "The name of the skill"
+                                                        },
+                                               "description":  {
+                                                                   "type":  "string",
+                                                                   "description":  "The description of the skill"
+                                                               },
+                                               "body":  {
+                                                            "type":  "string",
+                                                            "description":  "The detailed body content of the skill"
+                                                        },
+                                               "id":  {
+                                                          "type":  "string",
+                                                          "description":  "The GUID of a mutable working copy to update, or an Active Skill when operation is SaveAndPublish."
+                                                      },
+                                               "uniquename":  {
+                                                                  "type":  "string",
+                                                                  "description":  "Unique name for the skill. Auto-generated if not provided. Must start with a customization prefix(ex: new_)."
+                                                              },
+                                               "scope":  {
+                                                             "type":  "string",
+                                                             "description":  "Deprecated compatibility parameter. Accepted and ignored."
+                                                         },
+                                               "unlinkScopeFlag":  {
+                                                                       "type":  "boolean",
+                                                                       "description":  "Deprecated compatibility parameter. Accepted and ignored."
+                                                                   },
+                                               "operation":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Version-aware operation. Omit to retain legacy direct-upsert behavior.",
+                                                                 "enum":  [
+                                                                              "Save",
+                                                                              "SaveAndPublish"
+                                                                          ]
+                                                             },
+                                               "parentSkillId":  {
+                                                                     "type":  "string",
+                                                                     "description":  "Active parent Skill GUID when saving an update working copy. For SaveAndPublish targeting an Active id, omit this or set it to the same id."
+                                                                 },
+                                               "targetRevisionId":  {
+                                                                        "type":  "string",
+                                                                        "description":  "Optional parent revision baseline for optimistic concurrency."
+                                                                    },
+                                               "creatorComments":  {
+                                                                       "type":  "string",
+                                                                       "description":  "Author comments stored by the version-aware operation."
+                                                                   }
+                                           },
+                            "required":  [
+                                             "name",
+                                             "description",
+                                             "body"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  false,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "create_skill_resource",
+        "description":  "Creates a skillresource record linked to a skill. Managed-solution-controlled and non-customizable OOB Skills are read-only; use the CloneSkill lifecycle API to create an independent root before adding resources. Once the record exists, upload the file content using init_file_upload and commit_file_upload. Upload values: tablename: \"skillresource\", recordId: {skillresourceid from result}, fileAttributeName: \"filecontent\", fileName: {just the file name, not the full path}.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "skillid":  {
+                                                               "type":  "string",
+                                                               "description":  "The GUID of the skill that owns this resource"
+                                                           },
+                                               "filename":  {
+                                                                "type":  "string",
+                                                                "description":  "Relative path of the file from the skill root (where SKILL.md resides). Example: path/to/resourcefile.md"
+                                                            },
+                                               "uniquename":  {
+                                                                  "type":  "string",
+                                                                  "description":  "Unique name for the resource. Auto-generated from the skill uniquename and filename if not provided. Must start with a customization prefix(ex: new_)."
+                                                              },
+                                               "enforceMutableSkill":  {
+                                                                           "type":  "boolean",
+                                                                           "description":  "Optional compatibility parameter. Current handlers require an unpublished Inactive or Suggested parent Skill even when this value is omitted or false."
+                                                                       }
+                                           },
+                            "required":  [
+                                             "skillid",
+                                             "filename"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  false,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "delete_skill",
+        "description":  "Permanently delete a Business Skill after explicit user approval. Active deletion creates a non-reversible permanent-delete ChangeSetHistory manifest. Only unpublished Inactive or Suggested rows without a RevisionId or ChangesetId can be deleted; published historical revisions are protected. Managed-solution-controlled and non-customizable OOB Skills cannot be deleted.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "id":  {
+                                                          "type":  "string",
+                                                          "description":  "Exact Skill GUID. Required when operation is DeleteUnpublished."
+                                                      },
+                                               "name":  {
+                                                            "type":  "string",
+                                                            "description":  "Active Skill name."
+                                                        },
+                                               "skillName":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Camel-case alias of name."
+                                                             },
+                                               "operation":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Optional value requiring the exact id of an unpublished Inactive or Suggested Skill with no RevisionId or ChangesetId. Omit for standard delete behavior.",
+                                                                 "enum":  [
+                                                                              "DeleteUnpublished"
+                                                                          ]
+                                                             },
+                                               "hasUserApproved":  {
+                                                                       "type":  "boolean",
+                                                                       "description":  "Set this to true only after asking the user if they are ok with the deletion and you have received an affirmative response."
+                                                                   }
+                                           },
+                            "required":  [
+                                             "hasUserApproved"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  true,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "describe",
+        "description":  "Use this tool to get comprehensive details for any path from search().\r\n\r\n\t\t\tWorks with all resource types:\r\n\t\t\t- Catalog listing → List all tables, skills, or scopes\r\n\t\t\t- Data records → Full JSON with URL\r\n\t\t\t- Table schemas → Markdown with fields, types, relationships, example queries\r\n\t\t\t- Skills → Full skill with description and body/instructions, and list of resources\r\n\t\t\t- Skill resources → resource files attached to a skill (content truncated for large files)\r\n\t\t\t- Scopes → Scope metadata with name, description, and entity list\r\n\t\t\t- APIs → List public APIs or get detailed schema for a specific API\r\n\t\t\t- Prompts → List available prompts for execution\r\n\r\n\t\t\tPath formats (from search results):\r\n\t\t\t  tables/                                           - List all available tables\r\n\t\t\t  tables/account/records/{uuid}                    - Full record of {uuid} in account table\r\n\t\t\t  tables/opportunity                                - Opportunity table schema\r\n\t\t\t  skills/                                          - List all available business skills\r\n\t\t\t  skills/{skillname}                               - Business Skill detail and resource list\r\n\t\t\t  skills/{skillname}/skillresources/{filename}     - Business Skill resource file content by filename relative path\r\n\t\t\t  skills/{skillname}/skillresources/{uuid}         - Business Skill resource using skillresource ID\r\n\t\t\t  scopes/                                          - List all available scopes\r\n\t\t\t  scopes/{scopeName}                               - Scope details with entity list\r\n\t\t\t  api/                                              - List all public Dataverse APIs\r\n\t\t\t  api/{apiUniqueName}                              - API schema with parameter definitions and examples\r\n\t\t\t  prompts/                                          - List all available prompts\r\n\r\n\t\t\tOptional: Pass scope to filter tables/ listing to a specific scope\u0027s entities.\r\n\r\n\t\t\tExamples:\r\n\t\t\t  describe(\u0027tables/\u0027)\r\n\t\t\t  → List all available tables\r\n\r\n\t\t\t  describe(\u0027tables/\u0027, scope=\u0027msft_dvtablesearch_aiplugin_model_SalesHub\u0027)\r\n\t\t\t  → List only tables belonging to the Sales scope\r\n\r\n\t\t\t  describe(\u0027tables/account/records/{guid}\u0027)\r\n\t\t\t  → Complete account data with URL\r\n\r\n\t\t\t  describe(\u0027tables/opportunity\u0027)\r\n\t\t\t  → Full schema with SQL field types, relationships, example queries\r\n\r\n\t\t\t  describe(\u0027skills/Sales-Call-Logging\u0027)\r\n\t\t\t  → Full business skill with description and body/instructions, and list of resources\r\n\r\n\t\t\t  describe(\u0027skills/Sales-Call-Logging/skillresources/path/to/resourcefile.md\u0027)\r\n\t\t\t  → Skill resource file content, which is truncated if too large. Use the file_download tool to download the full file with tablename:skillresource, recordId:{skillresourceid}, fileAttributeName:\u0027filecontent\u0027\r\n\r\n\t\t\t  describe(\u0027skills/Sales-Call-Logging/skillresources/{uuid}\u0027)\r\n\t\t\t  → Skill resource using skillresource ID\r\n\r\n\t\t\t  describe(\u0027scopes/\u0027)\r\n\t\t\t  → List all available scopes\r\n\r\n\t\t\t  describe(\u0027scopes/msft_dvtablesearch_aiplugin_model_SalesHub\u0027)\r\n\t\t\t  → Scope details with entities\r\n\r\n\t\t\t  describe(\u0027api/\u0027)\r\n\t\t\t  → List all public Dataverse APIs\r\n\r\n\t\t\t  describe(\u0027api/my_custom_api\u0027)\r\n\t\t\t  → Detailed schema with parameter names, types, and example payloads\r\n\r\n\t\t\t  describe(\u0027prompts/\u0027)\r\n\t\t\t  → List all available prompts with their input schemas",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "path":  {
+                                                            "type":  "string",
+                                                            "description":  "Path from search() results (e.g., tables/, tables/account/records/{guid}, tables/opportunity, skills/, skills/{name}, skills/{name}/skillresources/{path/to/file}, skills/{name}/skillresources/{id}, scopes/, scopes/{scopeName}, api/, api/{apiUniqueName}, or prompts/)"
+                                                        },
+                                               "scope":  {
+                                                             "type":  "string",
+                                                             "description":  "Optional. Scope tables/ or skills/ listing to a specific scope\u0027s entities. Get scope names from describe(\u0027scopes/\u0027)."
+                                                         },
+                                               "id":  {
+                                                          "type":  "string",
+                                                          "description":  "Optional exact Skill row GUID for skills/{name}. The path name is ignored when id is supplied."
+                                                      },
+                                               "skillid":  {
+                                                               "type":  "string",
+                                                               "description":  "Optional exact parent Skill GUID for a skills/{name}/skillresources/{filename} path."
+                                                           },
+                                               "status":  {
+                                                              "type":  "string",
+                                                              "description":  "Optional Skill lifecycle status for skills/, skills/{name}, or Skill resource paths. Omitted means Active.",
+                                                              "enum":  [
+                                                                           "Active",
+                                                                           "Inactive",
+                                                                           "Suggested"
+                                                                       ]
+                                                          },
+                                               "revisionId":  {
+                                                                  "type":  "string",
+                                                                  "description":  "Optional exact published Skill revision for skills/{name} or Skill resource paths. Cannot be combined with status."
+                                                              },
+                                               "parentSkillId":  {
+                                                                     "type":  "string",
+                                                                     "description":  "Optional parent Skill GUID that narrows a name-based Skill or Skill resource lookup."
+                                                                 }
+                                           },
+                            "required":  [
+                                             "path"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  true,
+                            "destructiveHint":  false,
+                            "idempotentHint":  true,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "search_data",
+        "description":  "Search for data and within files in Dataverse for a given scope. This tool searches for records which contain query keywords. It also searches within file contents for Dataverse tables that have file columns enabled for search, and returns matching content.\r\n\r\n\t\t\tReturns filesystem-style paths for matching records (e.g. tables/account/records/{guid}).\r\n\t\t\tIf the search was within a file content it would also include the matching content. \r\n\t\t\t\te.g. \r\n\t\t\t\t\ttables/account/records/{guid}\r\n\t\t\t\t\tcontent: ...text from the file that matched the search query...\r\n\r\n\t\t\tRequired: Pass scope to limit the search to correct scopes. Call describe(\u0027scopes/\u0027) and describe(\u0027scopes/{scopeName}\u0027) to find the appropriate scope.\r\n\r\n\t\t\tExamples:\r\n\t\t\t  search_data(\u0027contoso\u0027, scope=\u0027msft_dvtablesearch_aiplugin_model_SalesHub\u0027)\r\n\t\t\t  → Find records and matching file content for \u0027contoso\u0027 within the Sales scope\r\n\t\t\tUse describe() tool on returned paths to see full record details.\r\n\r\n\t\t\tIf you need to find the right table schema or skill, use the search() tool instead.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "query":  {
+                                                             "type":  "string",
+                                                             "description":  "Search keywords or phrase."
+                                                         },
+                                               "scope":  {
+                                                             "type":  "string",
+                                                             "description":  "Search scope. Call describe(\u0027scopes/\u0027) and scopes/{scopeName} to find the appropriate scope"
+                                                         }
+                                           },
+                            "required":  [
+                                             "query",
+                                             "scope"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  true,
+                            "destructiveHint":  false,
+                            "idempotentHint":  true,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "init_file_upload",
+        "description":  "Step 1 of file upload: generates a SAS URL for uploading a file to a Dataverse record. Returns a SAS URL and continuationToken. Upload the file content via HTTP PUT to the SAS URL, then call commit_file_upload with the continuationToken. Important: Do not change the file extension if it fails to upload.\r\n\r\n\t\t\tExamples:\r\n\t\t\t  Upload a skill resource file:\r\n\t\t\t    tablename: \"skillresource\", recordId: {skillresourceid}, fileAttributeName: \"filecontent\", fileName: {resourcefile.md}",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "tablename":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Logical name of the table containing the record"
+                                                             },
+                                               "recordId":  {
+                                                                "type":  "string",
+                                                                "description":  "GUID of the record to attach the file to"
+                                                            },
+                                               "fileAttributeName":  {
+                                                                         "type":  "string",
+                                                                         "description":  "Logical name of the file column on the table"
+                                                                     },
+                                               "fileName":  {
+                                                                "type":  "string",
+                                                                "description":  "Name of the file to upload including extension"
+                                                            }
+                                           },
+                            "required":  [
+                                             "tablename",
+                                             "recordId",
+                                             "fileAttributeName",
+                                             "fileName"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  false,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "commit_file_upload",
+        "description":  "Step 3 of file upload: commits a completed file upload. Call this only after the file has been successfully uploaded via HTTP PUT to the SAS URL from init_file_upload.",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "continuationToken":  {
+                                                                         "type":  "string",
+                                                                         "description":  "Continuation token returned by init_file_upload"
+                                                                     },
+                                               "fileName":  {
+                                                                "type":  "string",
+                                                                "description":  "Name of the uploaded file including extension"
+                                                            }
+                                           },
+                            "required":  [
+                                             "continuationToken",
+                                             "fileName"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  false,
+                            "destructiveHint":  false,
+                            "idempotentHint":  false,
+                            "openWorldHint":  false
+                        }
+    },
+    {
+        "name":  "file_download",
+        "description":  "Generates a SAS URL for downloading a file from a Dataverse record.\r\n\r\n\t\t\tExamples:\r\n\t\t\t  Download a skill resource file:\r\n\t\t\t    tablename: \"skillresource\", recordId: {skillresourceid}, fileAttributeName: \"filecontent\"",
+        "inputSchema":  {
+                            "type":  "object",
+                            "properties":  {
+                                               "tablename":  {
+                                                                 "type":  "string",
+                                                                 "description":  "Logical name of the table containing the record"
+                                                             },
+                                               "recordId":  {
+                                                                "type":  "string",
+                                                                "description":  "GUID of the record"
+                                                            },
+                                               "fileAttributeName":  {
+                                                                         "type":  "string",
+                                                                         "description":  "Logical name of the file column on the table"
+                                                                     }
+                                           },
+                            "required":  [
+                                             "tablename",
+                                             "recordId",
+                                             "fileAttributeName"
+                                         ],
+                            "additionalProperties":  false,
+                            "$schema":  "http://json-schema.org/draft-07/schema#"
+                        },
+        "annotations":  {
+                            "readOnlyHint":  true,
+                            "destructiveHint":  false,
+                            "idempotentHint":  true,
+                            "openWorldHint":  false
+                        }
+    }
+]

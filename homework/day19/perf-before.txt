@@ -1,0 +1,12 @@
+Day 19 Task 5 - BEFORE (bundle index-B6BBo0sj.js, pushed 2026-11-21 19:34Z; App Insights session v3yliRSmHemVJNb6LoTVOY, 2 loads)
+Source: queries.kql #4 (AppDependencies, DependencyType 'PowerApps SDK') + #3 (timeToAppInteractive)
+
+timeToAppInteractive: 973 ms (first load)
+
+Name                                  calls  avgMs  maxMs  totalMs  KB
+GET v9.0/fmh_workorders(id)              4    322    474     1288   2.5   <- Detail panel: one extra GET per click
+GET v1.0/me                              2    386    405      772   0.6   <- ManagerCard MyProfile_V2 (per load)
+GET <user>/manager                       2    366    452      732   0.6   <- ManagerCard Manager_V2 (per load)
+GET v9.0/fmh_workorders                  2    217    221      434  13.4   <- list page, 6.7 KB per page of 5 rows
+
+Per load: 3 calls on startup (list + me + manager) + 1 GET per work order clicked.

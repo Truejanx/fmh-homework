@@ -1,0 +1,44 @@
+﻿// Day 19 - FMH Technician code app telemetry (workspace log-fmh-dev, behind appi-fmh-dev)
+// Run in Azure portal > appi-fmh-dev > Logs. Workspace table names (App*); classic names in comments.
+
+// 1. Did the CSP fix work? Browser telemetry by type (customEvents / pageViews / dependencies / customMetrics)
+union AppPageViews, AppEvents, AppDependencies, AppMetrics
+| where TimeGenerated > ago(1d) and ClientType == 'Browser'
+| summarize n = count(), lastSeen = max(TimeGenerated) by Type
+
+// 2. sessionLoadSummary events (app launches) - success rate the way App Insights sees it
+AppEvents
+| where Name == 'sessionLoadSummary'
+| extend ok = tostring(Properties.successfulAppLaunch) == 'true', result = tostring(Properties.appLoadResult)
+| summarize launches = count(), successRate = round(100.0 * countif(ok) / count(), 1) by result
+
+// 3. Time to interactive (metric forwarded from sessionLoadSummary)
+AppMetrics
+| where Name == 'timeToAppInteractive'
+| summarize avgMs = avg(Sum / ItemCount), p90Ms = percentile(Sum / ItemCount, 90), samples = sum(ItemCount) by bin(TimeGenerated, 1h)
+
+// 4. Network load summary - one row per SDK call type (the Task 5 before/after numbers)
+AppDependencies
+| where DependencyType == 'PowerApps SDK'
+| summarize calls = count(), avgMs = round(avg(DurationMs)), maxMs = max(DurationMs), totalMs = sum(DurationMs), kb = round(sum(tolong(Properties.responseSize)) / 1024.0, 1)
+          by Name
+| order by totalMs desc
+
+// 5. CSP violation reports received by func-fmh-dev-l2m83/api/cspreport
+AppTraces
+| where Message startswith 'CSP violation'
+| project TimeGenerated, Message
+
+// Finding: AppEvents/AppPageViews landed ~2-3 min after AppMetrics/AppDependencies from the SAME batch.
+AppEvents
+| extend lagSec = datetime_diff('second', ingestion_time(), TimeGenerated)
+| project TimeGenerated, Name, lagSec
+
+// 6. ALERT RULE "Failed requests - P1 Notifier" (fmh-failed-requests-p1-notifier, scope appi-fmh-dev, every 15 min / 15-min window,
+//    Count > 0, sev 2, action group ag-fmh-dev-email). Classic schema: requests + customDimensions (Power Platform data export).
+//    resourceId = flow ID 680c3b36-... (Dataverse workflow.resourceid); workflowid 62385f8c-... kept as a fallback.
+requests
+| where tostring(customDimensions['resourceProvider']) == 'Cloud Flow'
+| where tostring(customDimensions['signalCategory']) == 'Cloud flow runs'
+| where tostring(customDimensions['resourceId']) in~ ('680c3b36-f491-38cc-aadb-585b91ba30e8', '62385f8c-e7e1-f111-84e8-6045bd07a47f')
+| where success == false

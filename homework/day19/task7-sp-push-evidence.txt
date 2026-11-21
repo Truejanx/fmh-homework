@@ -1,0 +1,11 @@
+﻿Day 19 Task 7 - service-principal push evidence (PowerApps admin API, app d0c962a5-f7fe-432b-8873-c279c17a8a9c)
+lastModifiedTime : 2026-11-21T23:46:46.3774686Z
+lastModifiedBy   : FMH Code App Deployer | type ServicePrincipal | id 2f6e6b19-fd3d-45b2-9f95-988b0c2daa82
+owner            : Clifton Bradshaw III
+
+Attempts:
+1. 23:3x  SP push (app user: Environment Maker + System Customizer, no share)      -> 403 BAP environments/checkAccess
+2. +3 min after 'pa app share --principal <SP object id> --access edit'          -> 403 checkAccess
+3. after user added System Administrator to the app user (+0 and +5 min)          -> 403 checkAccess
+4. after 'pac admin application register --application-id 6f0f0023-...'           -> "App pushed successfully"
+   then 'pac admin application unregister' immediately (tenant-wide grant removed).

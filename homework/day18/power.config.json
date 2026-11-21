@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "appId": null,
+  "appDisplayName": "FMH Technician",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "ba0894ab-0a84-ecb0-8cfc-5ade5bec6914",
+  "description": "Technician work orders (Day 18 code app)",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {
+    "6cd88a87-5626-455d-bfda-529a0c8ebd63": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+      "displayName": "Office 365 Users",
+      "dataSources": [
+        "office365users"
+      ],
+      "dataSets": {}
+    },
+    "36ae815a-ea74-426f-81dc-827241246db0": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+      "displayName": "Logic flows",
+      "dataSources": [
+        "fmh_requestparts"
+      ],
+      "workflowDetails": {
+        "workflowEntityId": "c3328794-7de5-f111-84e8-6045bd07a47f",
+        "workflowDisplayName": "FMH - Request Parts",
+        "workflowName": "c3328794-7de5-f111-84e8-6045bd07a47f"
+      }
+    },
+    "e3385b66-bb06-4525-b523-9c08ae05a396": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_microsoftcopilotstudio",
+      "displayName": "Microsoft Copilot Studio",
+      "dataSources": [
+        "microsoftcopilotstudio"
+      ],
+      "authenticationType": "oauthDefault",
+      "dataSets": {}
+    },
+    "11c18921-fa8d-428b-ad79-ff5035733977": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_new-5ffmh-20vendor-20pricing-5f68d9b859a479b0cd",
+      "displayName": "FMH Vendor Pricing",
+      "dataSources": [
+        "new_5ffmh_20vendor_20pricing_5f68d9b859a479b0cd"
+      ],
+      "dataSets": {}
+    }
+  },
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "workorders": {
+          "entitySetName": "fmh_workorders",
+          "logicalName": "fmh_workorder",
+          "isHidden": false
+        },
+        "assets": {
+          "entitySetName": "fmh_assets",
+          "logicalName": "fmh_asset",
+          "isHidden": false
+        },
+        "inspections": {
+          "entitySetName": "fmh_inspections",
+          "logicalName": "fmh_inspection",
+          "isHidden": false
+        },
+        "environment_39a902ba": {
+          "entitySetName": "Environment",
+          "logicalName": "environment_39a902ba",
+          "isHidden": false
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}

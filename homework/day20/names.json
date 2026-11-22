@@ -1,0 +1,25 @@
+﻿{
+    "solution":  {
+                     "devVersion":  "1.1.0.3",
+                     "name":  "FacilitiesMaintenanceHub"
+                 },
+    "fmhDev":  {
+                   "id":  "ba0894ab-0a84-ecb0-8cfc-5ade5bec6914",
+                   "url":  "https://fmhdevcliff26.crm.dynamics.com"
+               },
+    "fmhTest":  {
+                    "url":  "https://org662c751b.crm.dynamics.com",
+                    "id":  "29d42f3b-60a3-e201-9273-ab595b76f202",
+                    "solution":  "FacilitiesMaintenanceHub 1.1.0.0 managed"
+                },
+    "fmhProd":  {
+                    "url":  "https://fmhprodcliff26.crm.dynamics.com",
+                    "id":  "815a5b03-6aca-ef84-b566-e9975ec6e211",
+                    "type":  "Developer (free)"
+                },
+    "fmhPipelinesHost":  {
+                             "url":  "https://fmhpipelinescliff26.crm.dynamics.com",
+                             "id":  "b7d2d1ba-808f-ede4-9f10-c3b8aa7c5318",
+                             "type":  "Developer (free), custom pipelines host"
+                         }
+}
